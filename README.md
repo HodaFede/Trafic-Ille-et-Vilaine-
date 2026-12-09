@@ -7,7 +7,7 @@ Pour Chargeviz, le trafic moyen journalier annuel (TMJA) aide à présélectionn
  
 <img src="docs/carte-tmja.png" alt="Carte du TMJA en Ille-et-Vilaine, en véhicules par jour sur une échelle logarithmique" width="270">
  
-#Sources et hypothèses
+Sources et hypothèses
  
 Je reprends le trafic moyen journalier annuel (TMJA) publié en véhicules par jour, deux sens cumulés. Les valeurs absentes restent ‘ null ’ et les estimations des producteurs sont signalées. Les géométries proviennent des trois producteurs. Le périmètre est celui du département dans IGN ADMIN EXPRESS COG 2025.
  
