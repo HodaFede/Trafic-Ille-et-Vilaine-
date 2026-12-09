@@ -1,0 +1,54 @@
+{
+  "entites": 1957,
+  "km_lineaires_bruts": 5345.252,
+  "km_lineaires_union_geometrique": 5343.733,
+  "sources": {
+    "cd35": {
+      "entrees": 1022,
+      "sha256_entree": "0d0c697d0345af1b36d607d443e141d660c890229b4b775bcac7e79474232735",
+      "sorties": 975,
+      "millesimes_source": {
+        "2022": 975
+      },
+      "km_lineaires_bruts": 5038.305,
+      "rejets_et_corrections": {
+        "axes_nationaux_reserves_a_diro": 47
+      }
+    },
+    "diro": {
+      "entrees": 316,
+      "sha256_entree": "0253418259da528e555aa42e8c4695e0e6f3cf81c6c9e11cbd7d04ef341003f1",
+      "sorties": 48,
+      "millesimes_source": {
+        "2025": 48
+      },
+      "km_lineaires_bruts": 306.947,
+      "rejets_et_corrections": {
+        "sans_tmja_positif": 156,
+        "hors_limite_ou_trop_court": 112
+      }
+    },
+    "rennes": {
+      "entrees": 15270,
+      "sha256_entree": "719900ee2d92a8ca38816d8dbbf0ce370ddd509a10012c685a2b38d4446b5aab",
+      "sorties": 934,
+      "millesimes_source": {
+        "2022": 240,
+        "2023": 185,
+        "2024": 256,
+        "2025": 253
+      },
+      "km_lineaires_bruts": 0.0,
+      "rejets_et_corrections": {
+        "hors_periode_ou_sens_non_cumule": 13664,
+        "campagne_trop_courte_ou_duree_inconnue": 341,
+        "trafic_identifiant_ou_geometrie_manquants": 5,
+        "observations_plus_anciennes": 326
+      }
+    },
+    "limite": {
+      "entrees": 1,
+      "sha256_entree": "54b2ed2ba2e1a923585f6705ab4c27acf097c7da322aae700249a56eda097a0d"
+    }
+  }
+}
