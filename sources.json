@@ -1,0 +1,30 @@
+{
+  "cd35": {
+    "producteur": "Département d’Ille-et-Vilaine",
+    "fiche": "https://data.ille-et-vilaine.fr/dataset/trafic-routier",
+    "url": "https://data.ille-et-vilaine.fr/dataset/6105d2e7-84dd-495b-b5de-7d33a4d374eb/resource/5a1acddd-4a72-4caf-9dcc-e70a04dfba56/download/trafic_routier_35_01-06-2025.geojson",
+    "licence": "Licence Ouverte 2.0",
+    "epsg": 4326
+  },
+  "diro": {
+    "producteur": "Direction interdépartementale des routes Ouest",
+    "fiche": "https://www.dir.ouest.developpement-durable.gouv.fr/les-donnees-trafic-a1636.html",
+    "url": "https://geobretagne.fr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dir_ouest%3Atrafic_diro&outputFormat=application%2Fjson&srsName=EPSG%3A2154",
+    "licence": "Voir la mention de réutilisation et les réserves dans DEMARCHE.md",
+    "epsg": 2154
+  },
+  "rennes": {
+    "producteur": "Rennes Métropole",
+    "fiche": "https://data.rennesmetropole.fr/explore/dataset/comptages-routiers-station/information/",
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/comptages-routiers-station/exports/geojson?select=code_rm,annee,sens,nb_semaines,fiabilite,tmja_tv,tmja_pl,geo_shape",
+    "licence": "ODbL 1.0",
+    "epsg": 4326
+  },
+  "limite": {
+    "producteur": "IGN",
+    "fiche": "https://geoservices.ign.fr/adminexpress",
+    "url": "https://data.geopf.fr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ADMINEXPRESS-COG.2025%3Adepartement&cql_filter=code_insee%3D%2735%27&outputFormat=application%2Fjson&srsName=EPSG%3A2154",
+    "licence": "Licence Ouverte 2.0",
+    "epsg": 2154
+  }
+}
