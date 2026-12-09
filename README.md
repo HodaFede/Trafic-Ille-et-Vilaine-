@@ -21,6 +21,13 @@ python construire.py
 
 Le script produit `dist/trafic_35.geojson` et le rapport de contrôle. Les exports compressés permettent une reconstruction hors ligne après installation. L’option `--download` relit les sources publiques. [Schéma, contrôles et étapes assistées par LLM](DEMARCHE.md).
 
+L’empreinte SHA‑256 identifie le fichier livré. Les derniers chiffres des coordonnées peuvent varier entre plateformes. Pour comparer une reconstruction au GeoJSON livré, avec les attributs et rapports identiques et une tolérance de 10⁻⁹ degré sur les coordonnées :
+
+```bash
+python tests/comparer.py ../trafic_35.geojson dist/trafic_35.geojson \
+  --rapports controles/rapport.json dist/controle.json
+```
+
 ## Limites et quatre heures de plus
 
 Les comptages courts et les estimations ont une fiabilité variable. Le linéaire couvre les géométries publiées dans la limite IGN. Des tracés parallèles, des recouvrements proches et des voies sans données subsistent.
