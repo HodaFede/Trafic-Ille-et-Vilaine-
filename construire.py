@@ -9,6 +9,8 @@ import math
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
+from time import sleep
+from urllib.error import URLError
 from urllib.request import urlopen
 
 from pyproj import Transformer
@@ -25,11 +27,22 @@ RENNES_YEARS = range(2022, 2026)
 MIN_WEEKS = 0.9
 
 
+def fetch(key):
+    url = SOURCES[key]["url"]
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=60) as response:
+                return response.read()
+        except (URLError, TimeoutError) as error:
+            status = getattr(error, "code", None)
+            if attempt == 2 or (status is not None and status not in {429, 500, 502, 503, 504}):
+                raise RuntimeError(f"Téléchargement impossible pour {key} ({url}) : {error}") from error
+            sleep(attempt + 1)
+
+
 def load_source(key, download):
-    source = SOURCES[key]
     if download:
-        with urlopen(source["url"], timeout=60) as response:
-            raw = response.read()
+        raw = fetch(key)
     else:
         raw = gzip.decompress((ROOT / "inputs" / f"{key}.geojson.gz").read_bytes())
     collection = json.loads(raw)
