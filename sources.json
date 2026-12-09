@@ -10,7 +10,7 @@
     "producteur": "Direction interdépartementale des routes Ouest",
     "fiche": "https://www.dir.ouest.developpement-durable.gouv.fr/les-donnees-trafic-a1636.html",
     "url": "https://geobretagne.fr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dir_ouest%3Atrafic_diro&outputFormat=application%2Fjson&srsName=EPSG%3A2154",
-    "licence": "Voir la mention de réutilisation et les réserves dans DEMARCHE.md",
+    "licence": "Licence Ouverte 2.0 indiquée sur le site DIR Ouest pour ses contenus. Licence spécifique de la couche WFS non renseignée dans les capacités.",
     "epsg": 2154
   },
   "rennes": {
