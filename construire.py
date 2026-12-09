@@ -143,6 +143,7 @@ def department_lines(features, boundary, prepared, audit):
         p = feature["properties"]
         key = p["IDENTIFIAN"]
         route = road_name(p["AXE"])
+        # LA DR OUEST est prioriaire sur les axes A/N : je les écarte ici pour limiter les documents comptes 
         if route.startswith(("A", "N")):
             audit["axes_nationaux_reserves_a_diro"] += 1
             continue
@@ -159,8 +160,8 @@ def department_lines(features, boundary, prepared, audit):
             libelle=p["LIBELLE"], type_compteur=p["TYPE_CPT"],
         )
 
-
 def state_lines(features, boundary, prepared, audit):
+    #Code E pour les débits estimés, M pour les débits mesurés
     modes = {"E": "estime", "M": "mesure"}
     for feature in features:
         p = feature["properties"]
@@ -172,6 +173,7 @@ def state_lines(features, boundary, prepared, audit):
             audit["hors_limite_ou_trop_court"] += 1
             continue
         route = road_name(p["route"])
+        #Interprétation du débit comme un cummul des 2 sens et les codes de mesure. Hypothèse à confirmer auprès du producteur. 
         yield observation(
             "diro", p["segment"], geom, route, p["annee_tmja"], p["tmja"], p["pl"],
             audit, mode_tv=modes.get(p["source_tmja"]), mode_pl=modes.get(p["source_pl"]),
@@ -186,6 +188,7 @@ def city_points(features, prepared, audit):
         if p["sens"] != "Sens cumulés" or p["annee"] not in RENNES_YEARS:
             audit["hors_periode_ou_sens_non_cumule"] += 1
             continue
+        #J'écarte les campagnes dont la durée est inférieur ou inconnue à 0.9 (environ 6 jours) pour limiter l'influence d'une journée atypique. 
         if not positive_number(p["nb_semaines"]) or p["nb_semaines"] < MIN_WEEKS:
             audit["campagne_trop_courte_ou_duree_inconnue"] += 1
             continue
@@ -201,6 +204,7 @@ def city_points(features, prepared, audit):
         if station_year in seen:
             raise ValueError(f"Rennes : plusieurs observations éligibles pour {station_year}")
         seen.add(station_year)
+        # Je conserve la dernière observation pour chaque station, en supposant que les campagnes plus récentes sont plus fiables.
         if key not in stations or stations[key][0]["annee"] < p["annee"]:
             stations[key] = (p, geom)
 
@@ -240,6 +244,7 @@ def build(download):
     report = {
         "entites": len(features),
         "km_lineaires_bruts": round(sum(geom.length for geom in lines) / 1000, 3),
+        #Je calcule l'union des lignes pour compter une seule fois les portions qui se superposent exactement. 2 tracés décalés du meme axe sont comptés 2 fois.
         "km_lineaires_union_geometrique": round(union_all(lines).length / 1000, 3),
         "sources": {},
     }

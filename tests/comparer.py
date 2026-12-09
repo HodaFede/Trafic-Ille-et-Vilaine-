@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+#j'accepte de petits écarts d'arrondi sur les coordonnées d'une machine à l'autre. Les attributs doivent etre identiques. Les rapports aussi, s'ils sont fournis
 TOLERANCE = 1e-9
 GEOMETRIES = {"Point", "LineString", "MultiLineString"}
 
